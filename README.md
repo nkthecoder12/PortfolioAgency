@@ -5,8 +5,8 @@ Bilingual agency website, interactive business tools and a private enquiry works
 Use Node 24 or newer. From this directory run `npm ci` and `npm run dev`. Open the address printed by the server (default http://127.0.0.1:4188/en). The server builds once at startup. Restart after edits. Use `PORT` to choose a different port. Migrations run automatically against `.local/agency.sqlite`. Set `CRM_LOCAL_DB=:memory:` for a disposable database. To load local secrets copy `.env.example` to `.env.local` and run `node --env-file=.env.local scripts/dev.mjs`. Never add that file to source control.
 
 ## What is implemented
-- English and Arabic server-rendered navigation, full RTL layouts, persistent language and theme preferences, industry and service menus, workflow diagram and before/after comparison.
-- Six service pages, thirteen industry pages, five project showcases, eleven markets and a dedicated Kuwait HVAC page. Illustrative interfaces identify sample data. Portfolio evidence and unpublished material are distinguished on the project pages.
+- English and Arabic server-rendered navigation, full RTL layouts, persistent language and theme preferences, industry and service menus, workflow diagram and interactive service previews.
+- Six service pages, thirteen industry pages, two studio project showcases, eleven markets and a dedicated Kuwait HVAC page. Illustrative interfaces identify sample data. Portfolio evidence and unpublished material are distinguished on the project pages.
 - Five offline demo workflows, a deterministic solution finder with printable and downloadable recommendations, and an ROI calculator with eleven denominations. Currency changes the unit of account. No exchange-rate service is used.
 - Validated enquiry capture, saved references, duplicate protection, role-based team access, sales stages, follow-ups, internal notes, business records, grouped analytics and CSV export.
 - APIs for optional signed webhooks, transactional email, WhatsApp notifications and delivery receipts. Local demo workflows never call providers.

@@ -13,7 +13,7 @@ async function checkLayout() {
   const executablePath=[process.env.QA_BROWSER_PATH,'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe'].find(path=>path&&existsSync(path));
   const browser=await chromium.launch({headless:true,executablePath});
   try {
-    for(const [width,height] of [[1440,900],[820,1180],[390,844]]) {
+    for(const [width,height] of [[360,800],[390,844],[768,1024],[1024,768],[1440,900],[1920,1080]]) {
       const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
       await context.route('**/*', async route=>{
         const request=route.request();
@@ -32,6 +32,10 @@ async function checkLayout() {
         expect(dimension[0]).toBeLessThanOrEqual(dimension[1]+1);
       }
       await fits();
+      await page.locator('.motion-toggle').click();
+      await expect(page.locator('.system-view')).toHaveClass(/paused/);
+      await page.locator('.motion-toggle').click();
+      await expect(page.locator('.system-view')).not.toHaveClass(/paused/);
       await page.screenshot({path:out+'/home-'+width+'.png'});
       const menu=page.locator('#menu');
       if(await menu.isVisible()){
@@ -59,6 +63,13 @@ async function checkLayout() {
       await page.goto(origin+'/ar/work/coolflow');
       await fits();
       await expect(page.locator('.work-visual')).toBeVisible();
+      for(const lang of ['en','ar']){
+        for(const path of ['services','services/custom-software','industries','industries/healthcare','work','markets','markets/india','about','process','privacy','contact','demo-lab','solution-finder','roi-calculator']){
+          const result=await page.goto(origin+'/'+lang+'/'+path);
+          expect(result.status()).toBe(200);
+          await fits();
+        }
+      }
       expect(failures).toEqual([]);
       console.log('Verified navigation, theme, RTL, portfolio preview and layout at '+width+'px');
       await context.close();

@@ -47,7 +47,7 @@ test('finder matches each problem to scoped modules and integrations',()=>{
 });
 test('all bilingual tool shells render with right direction',()=>{
   for(const lang of ['en','ar']) {
-    for(const key of ['demo-lab','solution-finder','before-after','roi-calculator']){
+    for(const key of ['demo-lab','solution-finder','roi-calculator']){
       assert.match(renderTool(key,lang),new RegExp('dir="'+(lang==='ar'?'rtl':'ltr')+'"'));
     }
   }

@@ -1,48 +1,59 @@
-import { icon } from './diagram.mjs';
+import {work as catalog} from './catalog.mjs';
+import {icon} from './diagram.mjs';
 
-const localize = (lang) => (en, ar) => lang === 'ar' ? ar : en;
-const cell = (value) => '<span>'+value+'</span>';
+const translate = lang => (english,arabic) => lang === 'ar' ? arabic : english;
+
+function planning(t) {
+  const tasks = [
+    [t('Intake','استقبال'),t('Material request','طلب مواد'),'db'],
+    [t('Review','مراجعة'),t('Budget approval','موافقة الميزانية'),'flow'],
+    [t('Release','إصدار'),t('Purchase order','أمر شراء'),'panels']
+  ];
+  return '<div class="wv-map">'+tasks.map(([stage,task,glyph]) =>
+    '<div class="wv-station"><span class="wv-node">'+icon(glyph,20)+'</span><strong>'+stage+'</strong><span>'+task+'</span></div>'
+  ).join('')+'</div>';
+}
 
 function dispatch(t) {
-  const jobs = [
-    ['CF-021',t('North district','المنطقة الشمالية'),t('Assigned','مسندة'),'09:30'],
-    ['CF-022',t('Central district','المنطقة الوسطى'),t('In progress','قيد التنفيذ'),'11:00'],
-    ['CF-023',t('East district','المنطقة الشرقية'),t('Completed','مكتملة'),'13:15']
+  const visits = [
+    ['09:30',t('Equipment inspection','فحص المعدات'),t('Assigned','مسندة')],
+    ['11:00',t('Service visit','زيارة صيانة'),t('In progress','قيد التنفيذ')],
+    ['13:15',t('Filter replacement','استبدال مرشح'),t('Scheduled','مجدولة')]
   ];
-  return '<div class="wv-table"><div class="wv-line wv-head">'+[t('Request','الطلب'),t('Service area','منطقة الخدمة'),t('Status','الحالة'),t('Visit','الموعد')].map(cell).join('')+'</div>'+
-    jobs.map(row=>'<div class="wv-line">'+row.map(cell).join('')+'</div>').join('')+'</div>';
+  return '<div class="wv-agenda">'+visits.map(([time,job,status]) =>
+    '<div><time dir="ltr">'+time+'</time><strong>'+job+'</strong><span>'+status+'</span></div>'
+  ).join('')+'</div>';
 }
 
-function seats(t) {
-  const occupied = [1,3,6,9,11,17,18,21,22,26,31,33,36,40,43,44,48];
-  return '<div class="wv-seating" aria-hidden="true"><div class="wv-stage">'+t('Stage','المنصة')+'</div><div class="wv-seat-grid">'+Array.from({length:50},(_,i)=>'<i class="'+(occupied.includes(i)?'seat-held':'')+'"></i>').join('')+'</div></div><div class="wv-legend"><span><i></i>'+t('Available','متاح')+'</span><span><i class="seat-held"></i>'+t('Held','محجوز مؤقتاً')+'</span></div>';
-}
-
-function trip(t) {
-  return '<div class="wv-trip"><svg viewBox="0 0 620 155" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><pattern id="street-blocks" width="78" height="48" patternTransform="rotate(-17)" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="69" height="40" rx="4" fill="#293744"/></pattern></defs><rect width="620" height="155" fill="#141f29"/><rect width="620" height="155" fill="url(#street-blocks)"/><path d="M0 134 135 125 178 154M430 -10 426 50 480 87 600 90 620 110" stroke="#344c50" stroke-width="13" fill="none"/><path d="m116 95 91-27 12 34 147-46 24 4 87 36" fill="none" stroke="#9edac7" stroke-width="4" stroke-linejoin="round"/><circle cx="116" cy="95" r="7" fill="#fff" stroke="#55ac95" stroke-width="4"/><circle cx="477" cy="96" r="7" fill="#6379a0" stroke="#d2dfff" stroke-width="4"/></svg><div class="wv-trip-key">'+cell(t('Pickup point','نقطة الالتقاء'))+cell(t('Destination','الوجهة'))+'</div></div>';
-}
-
-function order(t) {
-  return '<div class="wv-chat"><div>'+t('Do you have two packs of basmati rice?','هل تتوفر عبوتان من أرز بسمتي؟')+'</div><div>'+t('Stock checked · 2 packs available','تم فحص المخزون · تتوفر عبوتان')+'</div><div>'+t('Order prepared for payment review.','جُهّز الطلب لمراجعة الدفع.')+'</div></div>';
-}
-
-function scope(t) {
-  return '<div class="wv-scope">'+[[t('Material request','طلب مواد'),t('Define required information','تحديد البيانات المطلوبة'),'db'],[t('Budget owner','مسؤول الميزانية'),t('Map the decision','تحديد القرار'),'flow'],[t('Approved request','طلب معتمد'),t('Agree the handoff','الاتفاق على التسليم'),'panels']].map(([a,b,glyph])=>'<div>'+icon(glyph,22)+'<strong>'+a+'</strong><span>'+b+'</span></div>').join('')+'</div>';
-}
-
-/** Illustrations contain fictional sample records, never live business data. */
+/** The preview is composed from sample records. It never accesses customer data. */
 export function workVisual(slug,lang) {
-  const t=localize(lang);
-  const projects={
-    coolflow:[t('Service dispatch','توزيع مهام الصيانة'),'CoolFlow',dispatch],
-    flowforge:[t('ERP discovery canvas','مخطط استكشاف نظام الموارد'),'FlowForge',scope],
-    loopra:[t('Trip overview','نظرة على الرحلة'),'Loopra',trip],
-    ticketrush:[t('Seat hold monitor','مراقبة الحجوزات المؤقتة'),'TicketRush',seats],
-    'whatsapp-supermarket':[t('Order desk','مكتب الطلبات'),t('Retail automation','أتمتة المتجر'),order]
-  };
-  const project=projects[slug];
-  if (!project) return '';
-  const [title,name,visual]=project;
-  return '<figure class="work-visual"><div class="wv-top">'+icon('panels',16)+'<span>'+name+'</span><span>'+t('Illustrative preview','معاينة توضيحية')+'</span></div><div class="wv-content"><h3>'+title+'</h3>'+visual(t)+'</div><figcaption>'+t('Interface illustration using sample data.','رسم توضيحي للواجهة باستخدام بيانات تجريبية.')+'</figcaption></figure>';
+  const project=catalog.find(item=>item.slug===slug);
+  if(!project)return '';
+  const t=translate(lang),plan=slug==='flowforge';
+  const title=plan?t('Procurement workflow','مسار المشتريات'):t('Visit schedule','جدول الزيارات');
+  const label=t('Illustrative interface','واجهة توضيحية')+' · '+title;
+  return '<figure class="work-visual '+(plan?'wv-blueprint':'wv-calendar')+'" role="img" aria-label="'+label+'">'+
+    '<div class="wv-app" aria-hidden="true"><div class="wv-appbar">'+icon(plan?'flow':'panels',16)+
+    '<b dir="ltr">'+project.title[0]+'</b><span class="wv-divider"></span><span>'+t('Workspace','مساحة العمل')+'</span></div>'+
+    '<div class="wv-sheet"><div class="wv-sheet-title">'+title+'</div>'+(plan?planning(t):dispatch(t))+'</div></div></figure>';
 }
 
+function renderProject(project,lang,linked) {
+  const i=lang==='ar'?1:0,t=translate(lang),url='/'+lang+'/work/'+project.slug;
+  const heading=linked?'h2':'h1';
+  const title=linked?'<a href="'+url+'">'+project.title[i]+'</a>':project.title[i];
+  const demo=project.slug==='coolflow'?'<a class="btn secondary wv-demo" href="/'+lang+'/demo-lab?workflow=hvac">'+icon('play',14)+t('View demo','شاهد العرض')+'</a>':'';
+  return '<article class="wv-project">'+workVisual(project.slug,lang)+'<div class="wv-info"><p class="wv-category">'+project.category[i]+'</p>'+
+    '<'+heading+'>'+title+'</'+heading+'><p class="wv-description">'+project.summary[i]+'</p>'+demo+'</div></article>';
+}
+
+/** Detail page. The caller supplies navigation and skips a duplicate page title. */
+export function workCard(slug,lang) {
+  const project=catalog.find(item=>item.slug===slug);
+  if(!project)return '';
+  return '<div class="wv-single">'+renderProject(project,lang,false)+'</div>';
+}
+
+export function workGallery(lang,projects=catalog) {
+  return '<div class="wv-gallery">'+projects.map(project=>renderProject(project,lang,true)).join('')+'</div>';
+}

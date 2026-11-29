@@ -84,11 +84,11 @@ export function recommend(answers,lang='en') {
 function finderQuestion(index,answers,lang) {
   const q=questions[index],x=(en,ar)=>tx(lang,en,ar);
   const ids=answers[q.key] || [];
-  return `<form data-xp-finder-form><div class="xp-progress" aria-hidden="true">${questions.map((_,i)=>`<i class="${i<=index?'xp-on':''}"></i>`).join('')}</div>
-    <span class="xp-meta">${x('Step','الخطوة')} ${number(index+1,lang)} / ${number(questions.length,lang)}</span>
+  return `<form data-xp-finder-form><aside class="xp-rail"><span class="xp-meta">${x('Step','الخطوة')} ${number(index+1,lang)} / ${number(questions.length,lang)}</span>
+    <ol class="xp-progress" aria-label="${x('Brief progress','مراحل إعداد الموجز')}">${questions.map((question,i)=>`<li${i===index?' aria-current="step"':''} class="${i<index?'xp-past':''}">${question.label[lang]}</li>`).join('')}</ol></aside><div class="xp-question">
     <fieldset><legend tabindex="-1">${q.name[lang]}</legend><p>${q.multi?x('Select all that apply.','اختر كل ما ينطبق.'):x('Choose one option.','اختر خيارًا واحدًا.')}</p>
     <div class="xp-options">${q.options.map(o=>`<label><input type="${q.multi?'checkbox':'radio'}" name="choice" value="${o.id}"${ids.includes(o.id)?' checked':''}> ${o.label[lang]}</label>`).join('')}</div></fieldset>
-    <p role="alert" data-xp-error></p><div class="xp-buttons">${index?`<button type="button" data-prev>${x('Back','السابق')}</button>`:''}<button class="xp-action" type="submit">${index<questions.length-1?x('Continue','متابعة'):x('Generate recommendation','إنشاء التوصية')}</button></div></form>`;
+    <p role="alert" data-xp-error></p><div class="xp-buttons">${index?`<button type="button" data-prev>${x('Back','السابق')}</button>`:''}<button class="xp-action" type="submit">${index<questions.length-1?x('Continue','متابعة'):x('Generate recommendation','إنشاء التوصية')}</button></div></div></form>`;
 }
 function finderResult(result,lang,phone) {
   const x=(en,ar)=>tx(lang,en,ar);
@@ -115,24 +115,11 @@ function demoView(lang,id) {
   <p data-benefit>${w.benefit[lang]}</p><div class="xp-buttons"><button class="xp-action" data-start>${x('Start demo','بدء العرض')}</button><button data-reset disabled>${x('Reset','إعادة الضبط')}</button></div>
   <small>${x('Interactive demonstration with mock records. All actions run locally in your browser.','عرض تفاعلي بسجلات تجريبية. تُنفذ جميع الخطوات محليًا في متصفحك.')}</small></div><div class="xp-console" data-console aria-live="polite">${demoPanel(w,0,lang,false)}</div></div>`;
 }
-const before = [
- ['Customer sends a message','يرسل العميل رسالة'],['Employee copies the request into a sheet','ينسخ الموظف الطلب إلى جدول'],['Manager calls to assign the job','يتصل المدير لتكليف الموظف'],['Employee prepares an invoice by hand','يُعد الموظف الفاتورة يدويًا'],['Owner chases payment updates','يتابع المالك حالة الدفع بنفسه']
-];
-const after = [
- ['Customer submits a service request','يقدم العميل طلب خدمة'],['System organizes the job record','ينظم النظام سجل المهمة'],['Rules assign an available employee','تُسند المهمة إلى موظف متاح وفق قواعد التوزيع'],['Completed work creates a draft invoice','يؤدي إكمال العمل إلى إنشاء مسودة فاتورة'],['Customer receives payment details','يتلقى العميل تفاصيل الدفع'],['Owner follows progress on one dashboard','يتابع المالك سير العمل من لوحة واحدة']
-];
-function compareList(mode,lang) {
-  return `<ol class="xp-compare-steps">${(mode==='after'?after:before).map(([en,ar])=>`<li>${tx(lang,en,ar)}</li>`).join('')}</ol>`;
-}
-function compareView(lang) {
-  const x=(en,ar)=>tx(lang,en,ar);
-  return `<div class="xp-buttons xp-toggle" role="group" aria-label="${x('Compare service workflows','مقارنة سير عمل الخدمة')}"><button data-mode="before" aria-pressed="true">${x('Before','قبل')}</button><button data-mode="after" aria-pressed="false">${x('After','بعد')}</button></div><div data-compare aria-live="polite">${compareList('before',lang)}</div>`;
-}
 export function renderExperience(key,language='en',options={}) {
   const lang=rtl(language);
   const currency=currencies.includes(options.currency)?options.currency:'USD';
   const content=key==='roi-calculator'?roiView(lang,currency):key==='demo-lab'?demoView(lang,options.workflow):
-    key==='solution-finder'?finderQuestion(0,{},lang):key==='before-after'?compareView(lang):'';
+    key==='solution-finder'?finderQuestion(0,{},lang):'';
   if(!content) return '';
   return `<div class="xp xp-${key}" data-experience="${key}" data-language="${lang}" data-whatsapp="${h(options.whatsapp||'')}" dir="${lang==='ar'?'rtl':'ltr'}">${content}</div>`;
 }
@@ -214,15 +201,7 @@ export function initializeExperiences(container=document) {
           result.innerHTML=roiResult(values,currency.value,lang);
         });break;
       }
-      case 'before-after':
-        root.addEventListener('click',e=>{
-          if(!(e.target instanceof Element)) return;
-          const button=e.target.closest('button[data-mode]');
-          const panel=root.querySelector('[data-compare]');
-          if(!(button instanceof HTMLButtonElement)||!panel)return;
-          root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-          panel.innerHTML=compareList(button.dataset.mode,lang);
-        });break;
+
     }
   });
 }

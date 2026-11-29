@@ -4,6 +4,12 @@ const step = (en, ar, detail, detailAr, field, fieldAr, value, valueAr) => ({
   name:t(en,ar), detail:t(detail,detailAr), field:t(field,fieldAr), value:t(value,valueAr)
 });
 export const workflows = [
+  {id:'leads', name:t('Lead management','إدارة الاستفسارات'), system:t('Sales pipeline','مسار المبيعات'), record:'LEAD-216',benefit:t('Sales teams receive a structured enquiry with a named next step.','يتلقى فريق المبيعات استفسارًا منظمًا مع خطوة تالية واضحة.'),steps:[
+    step('Enquiry received','استلام الاستفسار','An example company requests help with inventory reporting.','طلبت شركة افتراضية المساعدة في تقارير المخزون.','Interest','الاهتمام','Inventory reporting','تقارير المخزون'),
+    step('Lead qualified','تأهيل الفرصة','The rule checks the industry, project scope and timeline.','تحققت القاعدة من القطاع ونطاق المشروع والجدول الزمني.','Timeline','المدة','This quarter','هذا الربع'),
+    step('CRM record created','إنشاء سجل العميل','A simulated opportunity stores the brief and contact preference.','حفظت الفرصة الافتراضية موجز المشروع وطريقة التواصل المفضلة.','Pipeline','المسار','Discovery','دراسة الاحتياجات'),
+    step('Follow-up queued','جدولة المتابعة','A task reminds the team to arrange an introductory call.','أُنشئت مهمة لتذكير الفريق بترتيب مكالمة تعارف.','Next action','الخطوة التالية','Arrange call','ترتيب مكالمة')
+  ]},
   { id:'hvac', name:t('HVAC service','صيانة التكييف'), system:t('CoolFlow dispatch board','لوحة توزيع مهام CoolFlow'), record:'CF-1048', benefit:t('Dispatchers can see who owns the next action from booking through billing.','يتابع مسؤول الجدولة الشخص المكلّف بكل خطوة من الحجز حتى الفوترة.'), steps:[
     step('Booking received','استلام الحجز','A customer requests a filter replacement.','طلب العميل استبدال مرشح الهواء.','Service','الخدمة','Filter replacement','استبدال المرشح'),
     step('Request logged','تسجيل الطلب','A service request links the booking to the equipment record.','رُبط الحجز بسجل الجهاز في طلب صيانة.','Work order','أمر العمل','CF-1048','CF-1048'),
@@ -30,18 +36,14 @@ export const workflows = [
     step('Response drafted','صياغة الرد','The suggested response explains the policy and offers a manual review.','يوضح الرد المقترح السياسة ويعرض مراجعة الطلب يدويًا.','Draft','المسودة','Review available','المراجعة متاحة'),
     step('Routed to a person','إحالة إلى موظف','The exception and conversation context move to the service desk.','أُحيل الاستثناء وسياق المحادثة إلى فريق الخدمة.','Queue','قائمة الانتظار','Service desk','فريق الخدمة')
   ]},
-  {id:'leads', name:t('Lead management','إدارة الاستفسارات'), system:t('Sales pipeline','مسار المبيعات'), record:'LEAD-216',benefit:t('Sales teams receive a structured enquiry with a named next step.','يتلقى فريق المبيعات استفسارًا منظمًا مع خطوة تالية واضحة.'),steps:[
-    step('Enquiry received','استلام الاستفسار','An example company requests help with inventory reporting.','طلبت شركة افتراضية المساعدة في تقارير المخزون.','Interest','الاهتمام','Inventory reporting','تقارير المخزون'),
-    step('Lead qualified','تأهيل الفرصة','The rule checks the industry, project scope and timeline.','تحققت القاعدة من القطاع ونطاق المشروع والجدول الزمني.','Timeline','المدة','This quarter','هذا الربع'),
-    step('CRM record created','إنشاء سجل العميل','A simulated opportunity stores the brief and contact preference.','حفظت الفرصة الافتراضية موجز المشروع وطريقة التواصل المفضلة.','Pipeline','المسار','Discovery','دراسة الاحتياجات'),
-    step('Follow-up queued','جدولة المتابعة','A task reminds the team to arrange an introductory call.','أُنشئت مهمة لتذكير الفريق بترتيب مكالمة تعارف.','Next action','الخطوة التالية','Arrange call','ترتيب مكالمة')
-  ]}
+
 ];
 export const industries = [
-  ['hvac','HVAC & maintenance','التكييف والصيانة','Service dispatch workspace','مساحة توزيع طلبات الصيانة'],
+  ['retail','Retail & e-commerce','التجزئة والتجارة الإلكترونية','Retail order workspace','مساحة إدارة طلبات التجزئة'],
+
   ['facilities','Facility management','إدارة المرافق','Facility work-order system','نظام أوامر عمل المرافق'],
   ['education','Education & coaching','التعليم والتدريب','Learner administration portal','بوابة إدارة المتعلمين'],
-  ['retail','Retail & supermarkets','التجزئة والمتاجر','Retail order workspace','مساحة إدارة طلبات التجزئة'],
+
   ['real-estate','Real estate','العقارات','Property enquiry CRM','نظام استفسارات العقارات'],
   ['logistics','Logistics & transport','الخدمات اللوجستية والنقل','Dispatch and delivery console','لوحة التوزيع والتسليم'],
   ['healthcare','Healthcare administration','الإدارة الصحية','Appointment administration portal','بوابة إدارة المواعيد'],
@@ -50,6 +52,7 @@ export const industries = [
   ['professional','Professional services','الخدمات المهنية','Client delivery portal','بوابة تقديم الخدمات للعملاء'],
   ['manufacturing','Manufacturing','التصنيع','Production operations workspace','مساحة إدارة عمليات الإنتاج'],
   ['startups','Startups','الشركات الناشئة','Product operations MVP','نسخة أولية لإدارة عمليات المنتج'],
+  ['hvac','HVAC & maintenance','التكييف والصيانة','Service dispatch workspace','مساحة توزيع طلبات الصيانة'],
   ['other','Other business','قطاع آخر','Operations workspace','مساحة إدارة العمليات']
 ];
 const shortOptions = (rows) => rows.map(([id,en,ar])=>({id,label:t(en,ar)}));

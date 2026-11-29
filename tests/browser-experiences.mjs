@@ -8,9 +8,12 @@ import { fileURLToPath } from 'node:url';
 const localURL=process.env.QA_ORIGIN || 'http://127.0.0.1:4188';
 const screenshotDir=process.env.QA_SCREENSHOTS;
 const viewportSizes=[
+  {width:1920,height:1080},
   {width:1440,height:900},
-  {width:820,height:1180},
-  {width:390,height:844}
+  {width:1024,height:768},
+  {width:768,height:1024},
+  {width:390,height:844},
+  {width:360,height:800}
 ];
 
 async function run(){
@@ -73,12 +76,9 @@ async function run(){
         await expect(page.locator('.mega').first()).toHaveAttribute('open','');
         await page.keyboard.press('Escape');await expect(summary).toBeFocused();
       }
-      await page.getByRole('button',{name:'After',exact:true}).click();
-      await expect(page.locator('[data-compare] li')).toHaveCount(6);
-      await page.getByRole('button',{name:'Before',exact:true}).click();
-      await expect(page.locator('[data-compare] li')).toHaveCount(5);
       await visit('/en/demo-lab');
       const picker=page.getByLabel('Choose a workflow');
+      await expect(picker).toHaveValue('leads');
       await picker.selectOption('whatsapp');
       await page.getByRole('button',{name:'Start demo'}).click();
       await expect(page.locator('.xp-console-head strong')).toHaveText('Running');

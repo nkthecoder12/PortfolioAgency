@@ -31,16 +31,21 @@ export function renderContact(lang,url){
  const aliases=['Custom Software & SaaS','Websites & Web Applications','Business Process Automation','AI Agents & Intelligent Systems','API & Software Integrations','Maintenance & Technology Support'];
  const selected=choices.service[aliases.indexOf(requested)]||requested, brief=(u.searchParams.get('brief')||'').slice(0,4000);
  const preferred=({call:'Phone',whatsapp:'WhatsApp'})[u.searchParams.get('method')]||'';
- const fields=Object.keys(labels).map(key=>{
+ const field=key=>{
  const optional=['phone','additional','detail'].includes(key);
  const req=optional?'':'required'; const name='name="'+key+'" '+req;
  let control='';
  if(choices[key]) control='<select '+name+'><option value="">'+t('Select an option','اختر من القائمة')+'</option>'+choices[key].map((v,n)=>'<option value="'+esc(v)+'" '+((key==='preference'&&v===preferred)||(key==='service'&&v===selected)?'selected':'')+'>'+esc(i&&arChoices[key]?arChoices[key][n]:v)+'</option>').join('')+'</select>';
  else if(['problem','additional','detail'].includes(key)) control='<textarea '+name+' rows="'+(key==='problem'?4:2)+'" maxlength="4000" '+(key==='problem'?'minlength="10"':'')+'>'+esc(key==='problem'?brief:'')+'</textarea>';
- else control='<input '+name+' type="'+(key==='email'?'email':key==='phone'?'tel':'text')+'" maxlength="'+(key==='phone'?30:160)+'" autocomplete="'+({full_name:'name',company:'organization',email:'email',phone:'tel',country:'country-name'}[key]||'off')+'" '+(key==='phone'?'placeholder="+965 …"':'')+'>';
+ else control='<input '+name+' type="'+(key==='email'?'email':key==='phone'?'tel':'text')+'" maxlength="'+(key==='phone'?30:160)+'" autocomplete="'+({full_name:'name',company:'organization',email:'email',phone:'tel',country:'country-name'}[key]||'off')+'" '+(key==='phone'?'placeholder="+1 202 555 0100"':'')+'>';
  return '<label class="'+(['problem','detail','additional'].includes(key)?'crm-wide':'')+'"><span '+(key==='detail'?'data-service-prompt':'')+'>'+esc(labels[key][i])+(optional?' <small>('+t('optional','اختياري')+')</small>':'')+'</span>'+control+'</label>';
- }).join('');
- return '<div class="crm-public" data-lang="'+lang+'"><noscript>'+t('Enable JavaScript to submit your enquiry securely.','يرجى تفعيل جافاسكربت لإرسال استفسارك بأمان.')+'</noscript><form id="enquiry" method="post" action="/api/leads" data-prompts="'+esc(JSON.stringify(Object.fromEntries(choices.service.map((v,n)=>[v,prompts[n][i]]))))+'"><div class="crm-grid">'+fields+'</div><div class="crm-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="crm-consent"><input required type="checkbox" name="consent"><span>'+t('I agree that the agency may store these details and contact me about this enquiry.','أوافق على أن يحتفظ الفريق بهذه البيانات ويتواصل معي بشأن هذا الاستفسار.')+'</span></label><p class="crm-note">'+t('Your project details are available to authorized team members for scoping and follow-up.','تتاح تفاصيل مشروعك لأعضاء الفريق المخولين لتحديد النطاق والمتابعة.')+'</p><p role="alert" class="crm-error"></p><button class="crm-btn" type="submit">'+t('Send project enquiry','إرسال استفسار المشروع')+'</button></form><section id="enquiry-confirmation" hidden tabindex="-1"></section></div>';
+ };
+ const sections=[
+  [t('Your details','بيانات التواصل'),['full_name','company','email','phone','country','industry','size']],
+  [t('Project scope','نطاق المشروع'),['service','problem','detail','budget','timeline','preference','additional']]
+ ];
+ const fields=sections.map(([title,keys])=>'<fieldset class="crm-block"><legend>'+title+'</legend><div class="crm-grid">'+keys.map(field).join('')+'</div></fieldset>').join('');
+ return '<div class="crm-public" data-lang="'+lang+'"><noscript>'+t('Enable JavaScript to submit your enquiry securely.','يرجى تفعيل جافاسكربت لإرسال استفسارك بأمان.')+'</noscript><form id="enquiry" method="post" action="/api/leads" data-prompts="'+esc(JSON.stringify(Object.fromEntries(choices.service.map((v,n)=>[v,prompts[n][i]]))))+'">'+fields+'<div class="crm-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="crm-consent"><input required type="checkbox" name="consent"><span>'+t('I agree that the agency may store these details and contact me about this enquiry.','أوافق على أن يحتفظ الفريق بهذه البيانات ويتواصل معي بشأن هذا الاستفسار.')+'</span></label><p class="crm-note">'+t('Your project details are available to authorized team members for scoping and follow-up.','تتاح تفاصيل مشروعك لأعضاء الفريق المخولين لتحديد النطاق والمتابعة.')+'</p><p role="alert" class="crm-error"></p><button class="crm-btn" type="submit">'+t('Send project enquiry','إرسال استفسار المشروع')+'</button></form><section id="enquiry-confirmation" hidden tabindex="-1"></section></div>';
 }
 export function sanitize(input){
  const clean={}; const limits={phone:30,email:160,problem:4000,additional:4000,detail:4000};
