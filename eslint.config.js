@@ -1,0 +1,1 @@
+export default [{files:['**/*.{mjs,js}'],ignores:['dist/**','node_modules/**'],languageOptions:{ecmaVersion:2024,sourceType:'module'},rules:{'no-dupe-keys':'error','no-unreachable':'error','no-constant-binary-expression':'error','no-func-assign':'error','valid-typeof':'error','no-debugger':'error'}}];

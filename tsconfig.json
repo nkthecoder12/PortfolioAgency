@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "skipLibCheck": true,
+    "strictNullChecks": true
+  },
+  "include": [
+    "src/config.mjs",
+    "src/catalog.mjs",
+    "src/diagram.mjs",
+    "src/pages.mjs"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
