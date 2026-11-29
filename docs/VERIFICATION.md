@@ -7,4 +7,4 @@ A separate CRM browser test used a local HTTP server and disposable SQLite datab
 
 A mobile Lighthouse accessibility audit on the refined English homepage returned 100. A previous audit of the original local English homepage returned 100 for performance, accessibility, best practices and SEO. Scores apply to that local run. Desktop/mobile screenshots and the audit JSON are available in the local .local directory. No public launch or external messaging was performed.
 
-The deployment source upload was blocked before execution by automatic approval review. The registered private Sites destination is Relayform (relayform-engineering.robustmatch128.chatgpt.site). Its expected URL is not a live release.
+The deployment source upload was blocked before execution by automatic approval review. The registered private Sites destination has no verified live release.

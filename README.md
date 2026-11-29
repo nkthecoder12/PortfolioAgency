@@ -1,5 +1,5 @@
-# Relayform
-Bilingual agency website, interactive business tools and a private enquiry workspace. Relayform is the temporary agency name. The project lives independently of the portfolio applications it describes.
+# Soluveta Technologies
+Bilingual agency website, interactive business tools and a private enquiry workspace. Soluveta builds custom SaaS products, websites, automations, AI agents and API integrations. The project lives independently of the portfolio applications it describes.
 
 ## Run locally
 Use Node 24 or newer. From this directory run `npm ci` and `npm run dev`. Open the address printed by the server (default http://127.0.0.1:4188/en). The server builds once at startup. Restart after edits. Use `PORT` to choose a different port. Migrations run automatically against `.local/agency.sqlite`. Set `CRM_LOCAL_DB=:memory:` for a disposable database. To load local secrets copy `.env.example` to `.env.local` and run `node --env-file=.env.local scripts/dev.mjs`. Never add that file to source control.
@@ -25,4 +25,4 @@ Run `npm ci`, run the checks, then `npm run build`. The output `dist/server/inde
 Configure `CRM_USERS` before opening the private dashboard. Register a periodic scheduled trigger if unattended delivery retries are needed. Enquiry intake works independently of notification credentials. See [CRM and integration setup](docs/CRM.md) for individual variables, roles, simulation, retries and key rotation. See [architecture](docs/ARCHITECTURE.md) for boundaries and operational limitations.
 
 ## Owner launch inputs
-Provide final branding, agency contact details, staff access, approved case-study media and consent/retention wording. Configure and test each desired external provider with real credentials. Staff manage portfolio copy in the versioned catalog. The dashboard manages enquiries and sales operations. Scores measured on localhost describe the audited build and device profile only.
+Provide agency contact details, staff access, approved case-study media and consent/retention wording. Configure and test each desired external provider with real credentials. Staff manage portfolio copy in the versioned catalog. The dashboard manages enquiries and sales operations. Scores measured on localhost describe the audited build and device profile only.

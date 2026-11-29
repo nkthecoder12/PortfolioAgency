@@ -1,3 +1,4 @@
+import { agency } from './config.mjs';
 import { page, paths, esc } from './pages.mjs';
 import { handleCRM, dispatchCRM } from './crm.mjs';
 import assets from 'virtual:assets';
@@ -18,8 +19,8 @@ export default {
  const [,lang,...parts]=p.split('/'),path=parts.join('/');
  if(['en','ar'].includes(lang)&&['work/ticketrush','work/loopra','work/whatsapp-supermarket'].includes(path))return Response.redirect(url.origin+'/'+lang+'/work',301);
  if(!['en','ar'].includes(lang)&&routes.has(p.slice(1)))return Response.redirect(url.origin+'/'+locale+p+url.search,302);
- if(!['en','ar'].includes(lang)||!routes.has(path))return respond('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/site.css"><main class="inner"><h1>Page unavailable · 404</h1><a class="btn" href="/en">Return to Relayform</a></main>','text/html;charset=utf-8',404);
- return respond(req.method==='HEAD'?null:page(lang,path,url),'text/html;charset=utf-8',200,{'Content-Language':lang,'Cache-Control':'no-store'})
+ if(!['en','ar'].includes(lang)||!routes.has(path))return respond('<!doctype html><meta charset="utf-8"><title>404 | '+esc(agency.name)+'</title><link rel="icon" href="'+esc(agency.mark)+'"><link rel="stylesheet" href="/site.css"><main class="inner"><h1>Page unavailable · 404</h1><a class="btn" href="/en">Return to '+esc(agency.name)+'</a></main>','text/html;charset=utf-8',404);
+ return respond(req.method==='HEAD'?null:page(lang,path,url,!env.INTAKE_DISABLED),'text/html;charset=utf-8',200,{'Content-Language':lang,'Cache-Control':'no-store'})
  },
  async scheduled(event,env,ctx){ctx.waitUntil(dispatchCRM(env))}
 };

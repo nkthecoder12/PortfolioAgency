@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 async function checkLayout() {
   const { default: worker } = await import('../dist/server/index.js');
-  const origin='https://relayform.test';
+  const origin='https://soluveta.test';
   const out='.local/layout';
   await mkdir(out, {recursive:true});
   const executablePath=[process.env.QA_BROWSER_PATH,'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe'].find(path=>path&&existsSync(path));

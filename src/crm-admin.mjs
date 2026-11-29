@@ -1,3 +1,4 @@
+import {agency} from './config.mjs';
 import {esc as h, stages,kinds} from './crm-fields.mjs';
 import {integrations} from './crm-integrations.mjs';
 const opts=(values,active)=>values.map(v=>'<option '+(v===active?'selected':'')+'>'+h(v)+'</option>').join('');
@@ -7,7 +8,7 @@ const field=(title,control)=>'<label>'+title+control.replace(/^<(input|select|te
 const form=(action,fields,button)=>'<form method="post" action="'+action+'" data-action="'+action+'" class="crm-admin-form">'+fields+'<button>'+button+'</button><p role="alert"></p></form>';
 const table=(labels,rows)=>'<div class="crm-table"><table><thead><tr>'+labels.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const empty='<p class="crm-empty">No matching records.</p>';
-export function frame(title,body){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+h(title)+' · Agency workspace</title><link rel="stylesheet" href="/crm.css"><script type="module" src="/crm.js"></script></head><body class="crm-admin"><header><a href="/en">Agency home</a><strong>Agency workspace</strong></header><main>'+body+'</main></body></html>'}
+export function frame(title,body){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>'+h(title)+' · '+h(agency.fullName)+'</title><link rel="icon" href="'+h(agency.mark)+'"><link rel="stylesheet" href="/crm.css"><script type="module" src="/crm.js"></script></head><body class="crm-admin"><header><a href="/en"><img src="'+h(agency.mark)+'" width="26" height="26" alt="" style="vertical-align:middle"> '+h(agency.name)+'</a><strong>Agency workspace</strong></header><main>'+body+'</main></body></html>'}
 export function login(){return frame('Sign in','<article class="crm-login"><h1>Team sign in</h1>'+form('/api/admin/login',field('Team ID','<input name="user" autocomplete="username" required maxlength="80">')+field('Access key','<input name="key" type="password" autocomplete="current-password" required maxlength="256">'),'Sign in')+'</article>')}
 export async function adminPage(url,e,actor,users){
  const q=e.DB.prepare.bind(e.DB),view=url.searchParams.get('view')||'Overview',ref=url.searchParams.get('ref'),editable=actor.role!=='viewer';

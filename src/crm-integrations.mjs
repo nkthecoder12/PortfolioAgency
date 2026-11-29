@@ -38,7 +38,7 @@ export async function dispatch(e,limit=8){
  }else{
  url='https://api.resend.com/emails';headers.Authorization='Bearer '+e.RESEND_API_KEY;
  const internal=row.kind==='internal_email', ar=lead.locale==='ar';
- body=JSON.stringify({from:e.CRM_EMAIL_FROM,to:[internal?e.CRM_TEAM_EMAIL:lead.email],subject:internal?'New project enquiry '+row.ref:ar?'تم استلام استفسارك '+row.ref:'Your project enquiry '+row.ref,text:internal?'Review '+row.ref+' in the agency dashboard.':ar?'شكراً لتواصلك. تم حفظ استفسارك برقم '+row.ref+'.':'Thank you for contacting us. Your enquiry was saved under reference '+row.ref+'.'});
+ body=JSON.stringify({from:e.CRM_EMAIL_FROM,to:[internal?e.CRM_TEAM_EMAIL:lead.email],subject:agency.name+' · '+(internal?'New project enquiry '+row.ref:ar?'تم استلام استفسارك '+row.ref:'Your project enquiry '+row.ref),text:internal?'Review '+row.ref+' in the agency dashboard.':ar?'شكراً لتواصلك. تم حفظ استفسارك برقم '+row.ref+'.':'Thank you for contacting us. Your enquiry was saved under reference '+row.ref+'.'});
  }
  const response=await fetch(url,{method:'POST',headers,body,redirect:'error',signal:AbortSignal.timeout(12000)});
  if(!response.ok)throw Error('provider failure');
